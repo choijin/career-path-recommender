@@ -1,0 +1,33 @@
+[
+  {
+    "id": "synthetic-lever-1001",
+    "text": "Machine Learning Engineer II",
+    "categories": {
+      "location": "Dallas, TX",
+      "allLocations": ["Dallas, TX", "Austin, TX", "Dallas, TX"],
+      "commitment": "Full-time",
+      "team": "Engineering"
+    },
+    "descriptionPlain": "Build reliable model services.\nUse Python and SQL.",
+    "description": "<p>Build reliable model services.</p><p>Use Python and SQL.</p>",
+    "lists": [
+      {"text": "Responsibilities", "content": "<li>Deploy models through APIs.</li><li>Monitor pipelines.</li>"},
+      {"text": "Requirements", "content": "<li>Python and SQL experience.</li>"}
+    ],
+    "additionalPlain": "Synthetic example only.",
+    "applyUrl": "https://careers.lever-example.invalid/synthetic-lever-1001/apply",
+    "hostedUrl": "https://careers.lever-example.invalid/synthetic-lever-1001",
+    "workplaceType": "hybrid"
+  },
+  {
+    "id": "synthetic-lever-1002",
+    "text": "Machine Learning Engineer II",
+    "categories": {"location": "US Remote", "commitment": "Full-time"},
+    "description": "<h2>Responsibilities</h2><p>Build automated data pipelines.</p>",
+    "lists": [],
+    "additional": "<p>Synthetic example only.</p>",
+    "applyUrl": "https://careers.lever-example.invalid/synthetic-lever-1002/apply",
+    "hostedUrl": "https://careers.lever-example.invalid/synthetic-lever-1002",
+    "workplaceType": "remote"
+  }
+]

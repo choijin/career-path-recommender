@@ -1,0 +1,12 @@
+schema_version: 1
+sources:
+  - provider: lever
+    board_id: synthetic-lever
+    employer: Synthetic Lever Example
+    config_version: synthetic-lever-v1
+    is_fixture: true
+    fixture_path: tests/fixtures/lever/complete.json
+    fixture_is_complete: true
+    enabled: true
+    career_url: https://careers.lever-example.invalid/
+    verification_notes: Synthetic complete fixture capture only. No verified employer or live fetching.

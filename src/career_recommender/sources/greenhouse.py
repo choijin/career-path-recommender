@@ -1,6 +1,5 @@
 """Fixture-only Greenhouse adapter; this module never makes network requests."""
 
-import json
 from datetime import UTC, datetime
 from typing import Any
 
@@ -8,16 +7,11 @@ from pydantic import ValidationError
 
 from career_recommender.domain.contracts import FetchResult, SourceConfig, SourceJob
 from career_recommender.ingestion.normalize import normalize_greenhouse_job
-
-
-def _reject_duplicate_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    """Do not silently accept ambiguous JSON objects with repeated field names."""
-    fields: dict[str, Any] = {}
-    for name, value in pairs:
-        if name in fields:
-            raise ValueError("Snapshot contains a duplicate JSON field")
-        fields[name] = value
-    return fields
+from career_recommender.sources.fixtures import (
+    FixtureTooLargeError,
+    decode_fixture_json,
+    read_fixture,
+)
 
 
 class GreenhouseFixtureSource:
@@ -38,8 +32,7 @@ class GreenhouseFixtureSource:
             raise ValueError("Disabled sources cannot be fetched")
 
         try:
-            with source_config.fixture_path.open("rb") as fixture_file:
-                raw_payload = fixture_file.read(self.max_response_bytes + 1)
+            raw_payload = read_fixture(source_config, self.max_response_bytes)
         except OSError:
             return FetchResult(
                 records=[],
@@ -51,7 +44,7 @@ class GreenhouseFixtureSource:
                 invalid_count=0,
                 duplicate_count=0,
             )
-        if len(raw_payload) > self.max_response_bytes:
+        except FixtureTooLargeError:
             return FetchResult(
                 records=[],
                 raw_payload=None,
@@ -64,7 +57,7 @@ class GreenhouseFixtureSource:
             )
 
         try:
-            payload = json.loads(raw_payload, object_pairs_hook=_reject_duplicate_fields)
+            payload = decode_fixture_json(raw_payload)
         except (ValueError, UnicodeDecodeError):
             return self._invalid_envelope(raw_payload, fetched_at)
         if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):

@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from career_recommender.config import Settings, load_pipeline_config, load_sources
 from career_recommender.ingestion.service import ingest_board
-from career_recommender.sources.greenhouse import GreenhouseFixtureSource
+from career_recommender.sources.factory import create_fixture_source
 from career_recommender.storage.database import create_database_engine
 from career_recommender.storage.models import Job, JobVersion, SourceRun
 from career_recommender.storage.objects import LocalObjectStore
@@ -65,8 +65,8 @@ def main() -> int:
                 return 0
             failed = False
             object_store = LocalObjectStore(settings.object_store_path)
-            adapter = GreenhouseFixtureSource(pipeline.max_response_bytes)
             for source in sources:
+                adapter = create_fixture_source(source, pipeline.max_response_bytes)
                 summary = ingest_board(
                     engine,
                     object_store,

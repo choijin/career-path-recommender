@@ -20,12 +20,14 @@ from pydantic import (
 class SourceConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
 
-    provider: Literal["greenhouse"]
+    provider: Literal["greenhouse", "lever"]
     board_id: str = Field(min_length=1, pattern=r"^[a-zA-Z0-9_-]+$")
     employer: str = Field(min_length=1)
     config_version: str = Field(min_length=1)
     is_fixture: bool = True
     fixture_path: Path
+    # Lever arrays carry no board total. This declares fixture capture completeness only.
+    fixture_is_complete: bool = False
     enabled: bool = True
     career_url: HttpUrl
     verification_notes: str = Field(min_length=1)

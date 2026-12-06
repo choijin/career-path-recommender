@@ -16,6 +16,12 @@ by the host CLI; export environment overrides. `uv`'s Makefile cache defaults to
 storage in a named Docker volume. Prefer one execution mode for a dataset: host `file://` paths and
 container `file://` paths are different namespaces. No web ports or API/UI services exist yet.
 
+For Lever fixtures, use `uv run --frozen career-recommender ingest --sources
+config/sources.lever.example.yaml` after migration. In a container, use
+`docker compose run --build --rm batch ingest --sources config/sources.lever.example.yaml`.
+Repeating ingestion adds run history without duplicating jobs/versions. A missing/false
+`fixture_is_complete` declaration yields partial status and a nonzero CLI exit, protecting closure.
+
 ## Checks
 
 `make test` needs no database, API keys, or live employer sources. `make test-integration` explicitly

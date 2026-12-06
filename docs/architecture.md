@@ -86,3 +86,19 @@ including `id`, encoded HTML `content`, `updated_at`, and `meta.total`. Vendor d
 reviewed on 2026-12-05; this is not authorization or terms approval for real employer boards.
 Future live fetching must verify the vendor interface, terms, employer identifiers, retry behavior,
 host restrictions, redirects, and resource bounds before it is enabled.
+
+## Lever increment
+
+The CLI now chooses Greenhouse or Lever per source configuration, allowing mixed fixture boards
+through the same ingestion and storage contracts. Shared fixture helpers bound raw reads and
+reject duplicate JSON fields. No schema change or additional dependency was needed.
+
+Lever normalization assembles description, list headings/content, and closing text. Plain-text
+API fields are preferred without interpreting them as HTML; HTML fallback is sanitized. Known
+locations are normalized; unavailable dates remain unknown. Other structured fields stay in raw
+storage for Phase 2 rather than being inferred during ingestion.
+
+Lever arrays provide no completeness evidence. Offline captures require `fixture_is_complete`
+in source config; false or missing declarations produce partial results. The flag is stored in
+manifests, while PostgreSQL still owns committed run status. See
+[ADR 0002](adr/0002-lever-fixture-completeness.md). No live pagination or employer coverage is claimed.

@@ -3,8 +3,8 @@
 A career-direction job recommender built as a modular Python application. The architecture and
 requirements are in [JOB_RECOMMENDER_SPEC.md](JOB_RECOMMENDER_SPEC.md).
 
-**Current scope:** Phase 0 foundation and the first Phase 1 ingestion slice. The demo reads two
-explicitly synthetic Greenhouse jobs into PostgreSQL and stores compressed raw snapshots locally.
+**Current scope:** Phase 0 foundation and fixture-backed Greenhouse and Lever ingestion.
+The default demo reads two synthetic Greenhouse jobs into PostgreSQL and stores raw snapshots locally.
 It does not generate recommendations yet. No live sources, inference, or cloud resources are enabled.
 
 ## Run locally
@@ -44,6 +44,17 @@ make status
 make docker-demo       # build and run the same CLI in a non-root container
 ```
 
+To try the separate synthetic Lever board after `make db-migrate`:
+
+```sh
+uv run --frozen career-recommender ingest --sources config/sources.lever.example.yaml
+```
+
+Replay that command to verify no new jobs or content versions are created. Lever fixtures are raw
+API-shaped arrays. Their configuration must declare `fixture_is_complete: true` to allow closure;
+without that declaration, the fetch is partial and cannot close missing jobs. This fixture flag
+does not implement or verify live API pagination.
+
 Run commands from the repository root. Configuration is validated from environment variables and
 versioned YAML. See [.env.example](.env.example), [pipeline.yaml](config/pipeline.yaml), and
 [sources.example.yaml](config/sources.example.yaml). `.env.example` documents variables; the host CLI
@@ -64,6 +75,7 @@ runtime that created them. Use the host workflow or container workflow consisten
 
 - [Source contracts](src/career_recommender/domain/contracts.py) isolate providers from persistence.
 - [Greenhouse fixture adapter](src/career_recommender/sources/greenhouse.py) reads bounded local JSON.
+- [Lever fixture adapter](src/career_recommender/sources/lever.py) uses the same storage/lifecycle pipeline.
 - [Normalization](src/career_recommender/ingestion/normalize.py) preserves unknown dates and provenance.
 - [Ingestion](src/career_recommender/ingestion/service.py) serializes each board and reconciles snapshots.
 - [Storage](src/career_recommender/storage/) separates canonical jobs, source lifecycle, and raw blobs.
@@ -73,8 +85,9 @@ Details and verification status: [architecture](docs/architecture.md),
 
 ## Remaining work
 
-Full Phase 1 still needs Lever, Ashby, manual import, conservative cross-source deduplication, verified
+Full Phase 1 still needs Ashby, manual import, conservative cross-source deduplication, verified
 employer coverage, and hardened opt-in HTTP fetching. Real employer coverage is currently **zero**;
 synthetic identifiers are never presented as verified boards. Features/ranking, API/dashboard,
 feedback, training, and deployment belong to later phases. Cloud provisioning and paid usage require
-owner approval. The CI workflow is configured locally; its GitHub run must be observed after a push.
+owner approval. The [baseline CI run passed](https://github.com/choijin/career-path-recommender/actions/runs/47673027322)
+for commit `ca496be`; the Lever increment still needs its own GitHub run after an approved push.

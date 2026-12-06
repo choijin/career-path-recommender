@@ -240,6 +240,7 @@ def ingest_board(
                                 "provider": source_config.provider,
                                 "board_id": source_config.board_id,
                                 "is_fixture": source_config.is_fixture,
+                                "fixture_is_complete": source_config.fixture_is_complete,
                                 "source_config_version": source_config.config_version,
                                 "fetched_at": result.fetched_at.isoformat(),
                                 "raw_object_uri": raw_object_uri,

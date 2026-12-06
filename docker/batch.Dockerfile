@@ -15,7 +15,7 @@ RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home a
 COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
-COPY config/pipeline.yaml config/sources.example.yaml ./config/
+COPY config/pipeline.yaml config/sources.example.yaml config/sources.lever.example.yaml ./config/
 COPY tests/fixtures ./tests/fixtures
 USER app
 ENTRYPOINT ["career-recommender"]
