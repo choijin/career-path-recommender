@@ -1,0 +1,11 @@
+schema_version: 1
+sources:
+  - provider: greenhouse
+    board_id: synthetic-insurance
+    employer: Synthetic Insurance Example
+    config_version: synthetic-v1
+    is_fixture: true
+    fixture_path: tests/fixtures/greenhouse/complete.json
+    enabled: true
+    career_url: https://careers.example.invalid/
+    verification_notes: Synthetic fixture only. Not a verified employer board; no network requests.

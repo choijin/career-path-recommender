@@ -1,0 +1,3 @@
+schema_version: 1
+closure_after_complete_misses: 2
+max_response_bytes: 5000000

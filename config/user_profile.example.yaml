@@ -1,0 +1,14 @@
+# SYNTHETIC EXAMPLE ONLY. Profile persistence and ranking arrive in later phases.
+schema_version: 1
+user_id: synthetic-owner
+resume_text: Example candidate builds Python and SQL pipelines and validates predictive models.
+desired_work: Build reliable software, production ML services, and automated data pipelines.
+hard_constraints:
+  employment_types: [full_time]
+  locations: [Texas]
+  remote_regions: [US]
+  excluded_seniorities: [senior, staff, principal, lead, manager]
+  unknown_policy: retain_with_warning
+soft_preferences:
+  preferred_seniority: mid_level
+  recency_days: 21

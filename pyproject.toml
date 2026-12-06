@@ -1,0 +1,39 @@
+[project]
+name = "career-recommender"
+version = "0.1.0"
+description = "A career-direction job recommender, built incrementally from a local pipeline."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.13,<2",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.8,<3",
+    "pyyaml>=6,<7",
+    "sqlalchemy>=2.0,<2.1",
+]
+
+[project.scripts]
+career-recommender = "career_recommender.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.9"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["mypy>=1.11,<2", "pytest>=8,<10", "ruff>=0.9,<1", "types-pyyaml>=6,<7"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires an explicitly configured PostgreSQL database"]

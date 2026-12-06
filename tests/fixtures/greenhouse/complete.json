@@ -1,0 +1,27 @@
+{
+  "jobs": [
+    {
+      "id": 1001,
+      "internal_job_id": 2001,
+      "title": "Data Scientist II",
+      "updated_at": "2026-12-01T09:00:00-06:00",
+      "requisition_id": "SYNTHETIC-001",
+      "location": {"name": "Dallas, TX"},
+      "absolute_url": "https://careers.synthetic-example.invalid/jobs/1001",
+      "content": "&lt;h2&gt;Responsibilities&lt;/h2&gt;&lt;p&gt;Build and deploy Python model services.&lt;/p&gt;&lt;h2&gt;Requirements&lt;/h2&gt;&lt;p&gt;Python and SQL experience.&lt;/p&gt;",
+      "metadata": null
+    },
+    {
+      "id": 1002,
+      "internal_job_id": 2002,
+      "title": "Data Scientist II",
+      "updated_at": "2026-12-02T15:00:00Z",
+      "requisition_id": "SYNTHETIC-002",
+      "location": {"name": "US Remote"},
+      "absolute_url": "https://careers.synthetic-example.invalid/jobs/1002",
+      "content": "<h2>Responsibilities</h2><p>Research statistical models and explain findings.</p><h2>Requirements</h2><p>Python and statistical modeling experience.</p>",
+      "metadata": null
+    }
+  ],
+  "meta": {"total": 2}
+}

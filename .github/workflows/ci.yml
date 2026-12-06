@@ -1,0 +1,83 @@
+name: Local validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      APP_ENV: local
+      UV_CACHE_DIR: ${{ github.workspace }}/.cache/uv
+      DATABASE_URL: postgresql+psycopg://career_test:career_test@localhost:5432/career_recommender_test
+      TEST_DATABASE_URL: postgresql+psycopg://career_test:career_test@localhost:5432/career_recommender_test
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+        env:
+          POSTGRES_USER: career_test
+          POSTGRES_PASSWORD: career_test
+          POSTGRES_DB: career_recommender_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U career_test -d career_recommender_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python version
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.10"
+          python-version: "3.12.14"
+          enable-cache: false
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Check formatting
+        run: uv run --frozen ruff format --check .
+
+      - name: Check lint
+        run: uv run --frozen ruff check .
+
+      - name: Check types
+        run: uv run --frozen mypy
+
+      - name: Run unit tests
+        run: uv run --frozen pytest tests/unit -q
+
+      - name: Validate local configuration
+        run: |
+          uv run --frozen career-recommender check-config
+          docker compose config --quiet
+
+      - name: Apply and check database migrations
+        run: |
+          uv run --frozen career-recommender db-migrate
+          uv run --frozen alembic check
+
+      - name: Run PostgreSQL integration tests
+        run: uv run --frozen pytest tests/integration -q
+
+      - name: Build batch image
+        run: docker build --platform linux/amd64 -f docker/batch.Dockerfile -t career-recommender:ci .
+
+      - name: Check image configuration without network access
+        run: docker run --rm --network none career-recommender:ci check-config

@@ -1,0 +1,17 @@
+.git
+.venv
+.cache
+.env
+.env.*
+data
+private
+backups
+config/sources.yaml
+config/user_profile.yaml
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.dump
+*.pem
+*.key
