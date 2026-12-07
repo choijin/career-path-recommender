@@ -6,7 +6,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from career_recommender.domain.contracts import FetchResult, SourceConfig, SourceJob
-from career_recommender.ingestion.normalize import normalize_greenhouse_job
+from career_recommender.ingestion.greenhouse import normalize_greenhouse_job
 from career_recommender.sources.fixtures import (
     FixtureTooLargeError,
     decode_fixture_json,

@@ -3,11 +3,11 @@
 from typing import Any
 
 from career_recommender.domain.contracts import SourceJob
-from career_recommender.ingestion.normalize import normalize_html, normalize_url
-
-
-def _plain_text(value: str) -> str:
-    return "\n".join(" ".join(line.split()) for line in value.splitlines() if line.strip())
+from career_recommender.ingestion.normalize import (
+    normalize_html,
+    normalize_plain_text,
+    normalize_url,
+)
 
 
 def _description_section(record: dict[str, Any], name: str) -> str:
@@ -17,7 +17,7 @@ def _description_section(record: dict[str, Any], name: str) -> str:
         if not isinstance(plain, str):
             raise ValueError("Lever plain description must be text")
         if plain.strip():
-            return _plain_text(plain)
+            return normalize_plain_text(plain)
     html = record.get(name)
     if html is None:
         return ""
@@ -68,7 +68,7 @@ def normalize_lever_job(record: dict[str, Any], employer: str) -> SourceJob:
         heading, content = section.get("text"), section.get("content")
         if not isinstance(heading, str) or not isinstance(content, str):
             raise ValueError("Lever list heading and content must be text")
-        sections.extend([_plain_text(heading), normalize_html(content)])
+        sections.extend([normalize_plain_text(heading), normalize_html(content)])
     sections.append(_description_section(record, "additional"))
 
     return SourceJob(

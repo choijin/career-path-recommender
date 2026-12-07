@@ -88,6 +88,13 @@ employer coverage, hardened live fetching with actual pagination/completeness ch
 source metrics/alerting. Fixture-only scope and the trusted completeness declaration are documented
 in [ADR 0002](adr/0002-lever-fixture-completeness.md).
 
+## Normalization layout cleanup — 2026-12-06
+
+Greenhouse and Lever now use matching `ingestion/<provider>.py` converter files. The shared
+`normalize.py` contains text/HTML/URL helpers; Lever's plain-text helper is shared for future
+providers. Behavior and normalization versions are unchanged. All 86 unit and 20 PostgreSQL
+integration tests passed, together with formatting, lint, and strict source typing.
+
 ## Later prerequisites
 
 Live acquisition requires official interface/terms verification and real employer board IDs.

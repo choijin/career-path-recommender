@@ -76,7 +76,9 @@ runtime that created them. Use the host workflow or container workflow consisten
 - [Source contracts](src/career_recommender/domain/contracts.py) isolate providers from persistence.
 - [Greenhouse fixture adapter](src/career_recommender/sources/greenhouse.py) reads bounded local JSON.
 - [Lever fixture adapter](src/career_recommender/sources/lever.py) uses the same storage/lifecycle pipeline.
-- [Normalization](src/career_recommender/ingestion/normalize.py) preserves unknown dates and provenance.
+- Provider converters live in [Greenhouse](src/career_recommender/ingestion/greenhouse.py) and
+  [Lever](src/career_recommender/ingestion/lever.py); each converts one posting into `SourceJob`.
+- [Normalization helpers](src/career_recommender/ingestion/normalize.py) handle shared text/HTML/URL cleanup.
 - [Ingestion](src/career_recommender/ingestion/service.py) serializes each board and reconciles snapshots.
 - [Storage](src/career_recommender/storage/) separates canonical jobs, source lifecycle, and raw blobs.
 

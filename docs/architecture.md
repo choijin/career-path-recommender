@@ -87,6 +87,17 @@ reviewed on 2026-12-05; this is not authorization or terms approval for real emp
 Future live fetching must verify the vendor interface, terms, employer identifiers, retry behavior,
 host restrictions, redirects, and resource bounds before it is enabled.
 
+## Provider conversion layout
+
+Each provider has a reader in `sources/<provider>.py` and a converter in
+`ingestion/<provider>.py`. Readers handle board snapshots and call converters for individual jobs.
+Converters build the common `SourceJob` contract. `ingestion/normalize.py` contains shared text,
+HTML, and URL helpers only; `ingestion/service.py` handles persistence and lifecycle decisions.
+
+The original Greenhouse converter was moved out of the shared helpers to match Lever's layout.
+The converters remain simple functions, with shared helper functions instead of an inheritance
+hierarchy. Snapshot parsing and completeness rules remain explicit in each source adapter.
+
 ## Lever increment
 
 The CLI now chooses Greenhouse or Lever per source configuration, allowing mixed fixture boards
